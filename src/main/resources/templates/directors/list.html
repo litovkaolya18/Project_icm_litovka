@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Режиссёры</title>
+</head>
+<body>
+
+<div th:replace="fragments/menu :: menu"></div>
+
+<h2>Режиссёры</h2>
+
+<a href="/movies/directors/new">Добавить режиссёра</a>
+
+<br><br>
+<table border="1" cellpadding="5">
+    <tr>
+        <th>ID</th>
+        <th>Имя</th>
+        <th>Дата рождения</th>
+        <th>Страна</th>
+        <th>Действия</th>
+    </tr>
+
+    <tr th:each="d : ${directors}">
+        <td th:text="${d.id}"></td>
+        <td th:text="${d.name}"></td>
+        <td th:text="${d.birthDate}"></td>
+        <td th:text="${d.country}"></td>
+        <td>
+            <a th:href="@{'/movies/directors/edit/' + ${d.id}}">Редактировать</a> |
+            <a th:href="@{'/movies/directors/delete/' + ${d.id}}"
+               onclick="return confirm('Удалить режиссёра?')">Удалить</a>
+
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>

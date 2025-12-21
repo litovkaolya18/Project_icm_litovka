@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${movie.title}"></title>
+</head>
+<body>
+
+<!-- Меню -->
+<div th:replace="fragments/menu :: menu"></div>
+
+<h2 th:text="${movie.title}"></h2>
+
+<p><strong>Режиссёр:</strong>
+    <span th:text="${movie.director != null ? movie.director.name : '—'}"></span>
+</p>
+
+<p><strong>Жанр:</strong>
+    <span th:text="${movie.genre != null ? movie.genre.name : '—'}"></span>
+</p>
+
+<p><strong>Год выпуска:</strong>
+    <span th:text="${movie.releaseYear}"></span>
+</p>
+
+<p><strong>Длительность:</strong>
+    <span th:text="${movie.durationMinutes}"></span> минут
+</p>
+
+<p><strong>Рейтинг:</strong>
+    <span th:text="${movie.rating}"></span>
+</p>
+
+<p><strong>Описание:</strong></p>
+<p th:text="${movie.description}"></p>
+
+<br>
+
+<a th:href="@{'/movies/edit/' + ${movie.id}}">Редактировать</a> |
+<a th:href="@{'/movies/delete/' + ${movie.id}}"
+   onclick="return confirm('Удалить фильм?')">Удалить</a> |
+<a href="/movies">Назад к списку</a>
+
+</body>
+</html>

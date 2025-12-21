@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Жанры</title>
+</head>
+<body>
+
+<div th:replace="fragments/menu :: menu"></div>
+
+<h2>Жанры</h2>
+
+<a href="/movies/genres/new">Добавить жанр</a>
+
+<br><br>
+
+<table border="1" cellpadding="5">
+    <tr>
+        <th>ID</th>
+        <th>Название</th>
+        <th>Действия</th>
+    </tr>
+
+    <tr th:each="g : ${genres}">
+        <td th:text="${g.id}"></td>
+        <td th:text="${g.name}"></td>
+        <td>
+            <a th:href="@{'/movies/genres/edit/' + ${g.id}}">Редактировать</a> |
+            <a th:href="@{'/movies/genres/delete/' + ${g.id}}"
+               onclick="return confirm('Удалить жанр?')">Удалить</a>
+
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>

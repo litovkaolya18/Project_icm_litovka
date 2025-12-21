@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Фильмы</title>
+</head>
+<body>
+
+<!-- Меню -->
+<div th:replace="fragments/menu :: menu"></div>
+
+<h2>Список фильмов</h2>
+
+<!-- Поиск -->
+<form method="get" action="/movies">
+    <input type="text" name="search" th:value="${search}"
+           placeholder="Поиск: название, режиссёр, жанр или год">
+    <button type="submit">Искать</button>
+</form>
+
+<br>
+
+<a href="/movies/new">Добавить фильм</a>
+
+<br><br>
+
+<table border="1" cellpadding="5">
+    <tr>
+        <th>ID</th>
+        <th>Название</th>
+        <th>Режиссёр</th>
+        <th>Жанр</th>
+        <th>Год</th>
+        <th>Рейтинг</th>
+        <th>Действия</th>
+    </tr>
+
+    <tr th:each="m : ${movies}">
+        <td th:text="${m.id}"></td>
+        <td th:text="${m.title}"></td>
+        <td th:text="${m.director != null ? m.director.name : '—'}"></td>
+        <td th:text="${m.genre != null ? m.genre.name : '—'}"></td>
+        <td th:text="${m.releaseYear}"></td>
+        <td th:text="${m.rating}"></td>
+
+        <td>
+            <a th:href="@{'/movies/view/' + ${m.id}}">Просмотр</a> |
+            <a th:href="@{'/movies/edit/' + ${m.id}}">Редактировать</a> |
+            <a th:href="@{'/movies/delete/' + ${m.id}}"
+               onclick="return confirm('Удалить фильм?')">Удалить</a>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>
