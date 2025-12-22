@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title th:text="${movie.title}"></title>
+    <link rel="stylesheet" th:href="@{/style.css}">
 </head>
 <body>
 
@@ -36,10 +37,10 @@
 
 <br>
 
-<a th:href="@{'/movies/edit/' + ${movie.id}}">Редактировать</a> |
+<a th:href="@{'/movies/edit/' + ${movie.id}}" class="button-edit">Редактировать</a>
 <a th:href="@{'/movies/delete/' + ${movie.id}}"
-   onclick="return confirm('Удалить фильм?')">Удалить</a> |
-<a href="/movies">Назад к списку</a>
+   onclick="return confirm('Удалить фильм?')" class="button-delete">Удалить</a>
+<a href="/movies" class="button-edit">Назад к списку</a>
 
 </body>
 </html>

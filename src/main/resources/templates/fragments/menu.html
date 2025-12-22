@@ -2,14 +2,12 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <body>
 
-<div th:fragment="menu">
-    <a href="/">Главная</a> |
-    <a href="/movies">Фильмы</a> |
-    <a href="/movies/directors">Режиссёры</a> |
-    <a href="/movies/genres">Жанры</a>
+<div th:fragment="menu" class="menu-bar">
+    <a href="/" class="menu-link">Главная</a>
+    <a href="/movies" class="menu-link">Фильмы</a>
+    <a href="/movies/directors" class="menu-link">Режиссёры</a>
+    <a href="/movies/genres" class="menu-link">Жанры</a>
 </div>
-
-<hr>
 
 </body>
 </html>

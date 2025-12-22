@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Добавить жанр</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
 </head>
 <body>
 
@@ -12,13 +13,14 @@
 
 <form th:action="@{/movies/genres/save}" th:object="${genre}" method="post">
 
-    <label>Название:</label>
-    <input type="text" th:field="*{name}">
+    <label>Название:</label><br>
+    <input type="text" th:field="*{name}" class="input-text">
     <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
     <br><br>
 
-    <button type="submit">Сохранить</button>
+    <button type="submit" class="button-add">Сохранить</button>
 </form>
 
 </body>
 </html>
+

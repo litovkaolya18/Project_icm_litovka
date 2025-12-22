@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Редактировать жанр</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
 </head>
 <body>
 
@@ -12,15 +13,15 @@
 
 <form th:action="@{/movies/genres/update}" th:object="${genre}" method="post">
 
-    <!-- скрытый ID -->
     <input type="hidden" th:field="*{id}"/>
 
-    <label>Название жанра:</label>
-    <input type="text" th:field="*{name}" required>
+    <label>Название жанра:</label><br>
+    <input type="text" th:field="*{name}" required class="input-text">
     <br><br>
 
-    <button type="submit">Сохранить</button>
+    <button type="submit" class="button-add">Сохранить</button>
 </form>
 
 </body>
 </html>
+

@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Редактировать режиссёра</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
 </head>
 <body>
 
@@ -12,22 +13,24 @@
 
 <form th:action="@{/movies/directors/update}" th:object="${director}" method="post">
 
-    <!-- скрытый ID -->
     <input type="hidden" th:field="*{id}"/>
 
-    <label>Имя:</label>
-    <input type="text" th:field="*{name}">
+    <label>Имя:</label><br>
+    <input type="text" th:field="*{name}" class="input-text">
+    <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+
     <br><br>
 
-    <label>Дата рождения:</label>
-    <input type="date" th:field="*{birthDate}">
+    <label>Дата рождения:</label><br>
+    <input type="date" th:field="*{birthDate}" class="input-text">
+    <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
     <br><br>
 
-    <label>Страна:</label>
-    <input type="text" th:field="*{country}">
+    <label>Страна:</label><br>
+    <input type="text" th:field="*{country}" class="input-text">
     <br><br>
 
-    <button type="submit">Сохранить</button>
+    <button type="submit" class="button-add">Сохранить</button>
 </form>
 
 </body>

@@ -1,0 +1,142 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f9f9f9;
+    margin: 20px;
+}
+
+/* Общая таблица */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    box-shadow: 0 0 5px rgba(0,0,0,0.1);
+}
+
+th, td {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background-color: #e0e0e0;
+    color: #333;
+}
+
+tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+tr:hover {
+    background-color: #eaf6ff;
+}
+
+/* Кнопки */
+.button-add {
+    background-color: #4CAF50;
+    color: white;
+    padding: 8px 16px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.button-add:hover {
+    background-color: #45a049;
+}
+
+.button-edit {
+    background-color: #2196F3;
+    color: white;
+    padding: 6px 12px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    margin-right: 5px;
+    transition: background-color 0.3s;
+}
+
+.button-edit:hover {
+    background-color: #1976D2;
+}
+
+.button-delete {
+    background-color: #f44336;
+    color: white;
+    padding: 6px 12px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.button-delete:hover {
+    background-color: #d32f2f;
+}
+
+/* Поля ввода */
+.input-text {
+    padding: 6px;
+    width: 250px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+/* Поле поиска */
+.search-input {
+    width: 400px;
+    padding: 6px;
+    font-size: 14px;
+}
+
+/* Компактная таблица */
+.compact-table {
+    width: auto;
+    border-collapse: collapse;
+    margin-top: 10px;
+    background-color: #fff;
+    box-shadow: 0 0 4px rgba(0,0,0,0.1);
+    font-size: 14px;
+}
+
+.compact-table th,
+.compact-table td {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+.compact-table
+
+/* Верхнее меню */
+.menu-bar {
+    background-color: #ffffff;
+    padding: 12px 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    border-radius: 6px;
+}
+
+.menu-link {
+    margin-right: 20px;
+    text-decoration: none;
+    font-weight: bold;
+    color: #333;
+    padding: 6px 10px;
+    border-radius: 4px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.menu-link:hover {
+    background-color: #2196F3;
+    color: white;
+}
+
+.home-links {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}

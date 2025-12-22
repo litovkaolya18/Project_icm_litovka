@@ -3,16 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <title>Главная</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
 </head>
 <body>
 
-<h1>Добро пожаловать в каталог фильмов</h1>
+<h1 style="margin-bottom: 20px;">Добро пожаловать в каталог фильмов</h1>
 
-<ul>
-    <li><a href="/movies">Фильмы</a></li>
-    <li><a href="/movies/directors">Режиссёры</a></li>
-    <li><a href="/movies/genres">Жанры</a></li>
-</ul>
+<div class="home-links">
+    <a href="/movies" class="button-edit">Фильмы</a>
+    <a href="/movies/directors" class="button-edit">Режиссёры</a>
+    <a href="/movies/genres" class="button-edit">Жанры</a>
+</div>
 
 </body>
 </html>
+

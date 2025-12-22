@@ -3,31 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <title>Добавить режиссёра</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
 </head>
 <body>
 
 <div th:replace="fragments/menu :: menu"></div>
 
-
 <h2>Добавить режиссёра</h2>
 
 <form th:action="@{/movies/directors/save}" th:object="${director}" method="post">
 
-    <label>Имя:</label>
-    <input type="text" th:field="*{name}">
+    <label>Имя:</label><br>
+    <input type="text" th:field="*{name}" class="input-text">
     <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
     <br><br>
 
-    <label>Дата рождения:</label>
-    <input type="date" th:field="*{birthDate}">
+    <label>Дата рождения:</label><br>
+    <input type="date" th:field="*{birthDate}" class="input-text">
+    <div th:if="${#fields.hasErrors('birthDate')}" th:errors="*{birthDate}"></div>
     <br><br>
 
-    <label>Страна:</label>
-    <input type="text" th:field="*{country}">
+
+    <label>Страна:</label><br>
+    <input type="text" th:field="*{country}" class="input-text">
     <br><br>
 
-    <button type="submit">Сохранить</button>
+    <button type="submit" class="button-add">Сохранить</button>
 </form>
 
 </body>
 </html>
+

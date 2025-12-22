@@ -5,6 +5,10 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 import java.util.List;
 
+/**
+ * Репозиторий для работы с сущностью Movie.
+ * Содержит методы поиска по различным полям.
+ */
 @Repository
 public interface MovieRepository extends JpaRepository<Movie, Long> {
     List<Movie> findByDirector_NameContainingIgnoreCase(String name);

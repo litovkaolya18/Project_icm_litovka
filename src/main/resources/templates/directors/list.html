@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Режиссёры</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
 </head>
 <body>
 
@@ -10,10 +11,17 @@
 
 <h2>Режиссёры</h2>
 
-<a href="/movies/directors/new">Добавить режиссёра</a>
+<a href="/movies/directors/new" class="button-add">Добавить режиссёра</a>
 
 <br><br>
-<table border="1" cellpadding="5">
+
+<div th:if="${error}" class="error-message">
+    <p th:text="${error}"></p>
+</div>
+
+
+<table class="compact-table">
+    <thead>
     <tr>
         <th>ID</th>
         <th>Имя</th>
@@ -21,19 +29,22 @@
         <th>Страна</th>
         <th>Действия</th>
     </tr>
+    </thead>
 
+    <tbody>
     <tr th:each="d : ${directors}">
         <td th:text="${d.id}"></td>
         <td th:text="${d.name}"></td>
-        <td th:text="${d.birthDate}"></td>
-        <td th:text="${d.country}"></td>
-        <td>
-            <a th:href="@{'/movies/directors/edit/' + ${d.id}}">Редактировать</a> |
-            <a th:href="@{'/movies/directors/delete/' + ${d.id}}"
-               onclick="return confirm('Удалить режиссёра?')">Удалить</a>
+        <td th:text="${#temporals.format(d.birthDate, 'dd.MM.yyyy')}"></td>
+        <td th:text="${d.country != null ? d.country : '—'}"></td>
 
+        <td>
+            <a th:href="@{'/movies/directors/edit/' + ${d.id}}" class="button-edit">Редактировать</a>
+            <a th:href="@{'/movies/directors/delete/' + ${d.id}}"
+               onclick="return confirm('Удалить режиссёра?')" class="button-delete">Удалить</a>
         </td>
     </tr>
+    </tbody>
 </table>
 
 </body>
